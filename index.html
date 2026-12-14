@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RIGISTATION FORM</title>
+
+    <style>
+
+        /* Background image */
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url("./background.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Transparent form */
+        .container {
+            width: 350px;
+            padding: 25px;
+            border-radius: 15px;
+
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            color: white;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+
+            border: 1px solid white;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            outline: none;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .error {
+            color: #ffdddd;
+            font-size: 13px;
+        }
+
+        .counter {
+            text-align: right;
+            color: white;
+            font-size: 13px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+
+            background-color: #541459;
+            color: white;
+
+            border: none;
+            border: #ffffff;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #79146f;
+        }
+
+        .success {
+            color: white;
+            text-align: center;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>RIGISTATION FORM</h2>
+
+        <form id="registerForm">
+
+            <!-- Name -->
+            <label>Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+            <p class="error" id="nameError"></p>
+
+            <!-- Email -->
+            <label>Email</label>
+            <input type="text" id="email" placeholder="Enter your email">
+            <p class="error" id="emailError"></p>
+
+            <!-- Password -->
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+            <p class="error" id="passwordError"></p>
+
+            <!-- Bio -->
+            <label>Bio</label>
+            <textarea id="bio" rows="4" maxlength="200"
+                placeholder="Write something about yourself"></textarea>
+
+            <p class="counter" id="counter">0 / 200 characters</p>
+            <p class="error" id="bioError"></p>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submitBtn">
+                Submit
+            </button>
+
+            <p class="success" id="successMessage"></p>
+
+        </form>
+
+    </div>
+
+
+    <script>
+
+        // Get input elements
+        let name = document.getElementById("name");
+        let email = document.getElementById("email");
+        let password = document.getElementById("password");
+        let bio = document.getElementById("bio");
+
+        // Get error elements
+        let nameError = document.getElementById("nameError");
+        let emailError = document.getElementById("emailError");
+        let passwordError = document.getElementById("passwordError");
+        let bioError = document.getElementById("bioError");
+
+        // Get other elements
+        let counter = document.getElementById("counter");
+        let successMessage = document.getElementById("successMessage");
+
+
+        // Validation function
+        function validateForm() {
+
+            let isValid = true;
+
+            // Name validation
+            if (name.value.trim() === "") {
+
+                nameError.innerText = "Name is required";
+                isValid = false;
+
+            } else {
+
+                nameError.innerText = "";
+
+            }
+
+
+            // Email validation
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email.value.trim() === "") {
+
+                emailError.innerText = "Email is required";
+                isValid = false;
+
+            } else if (!emailPattern.test(email.value.trim())) {
+
+                emailError.innerText = "Enter a valid email";
+                isValid = false;
+
+            } else {
+
+                emailError.innerText = "";
+
+            }
+
+
+            // Password validation
+            if (password.value === "") {
+
+                passwordError.innerText = "Password is required";
+                isValid = false;
+
+            } else if (password.value.length < 6) {
+
+                passwordError.innerText = "Password must contain 6 characters";
+                isValid = false;
+
+            } else {
+
+                passwordError.innerText = "";
+
+            }
+
+
+            // Bio validation
+            if (bio.value.trim() === "") {
+
+                bioError.innerText = "Bio is required";
+                isValid = false;
+
+            } else {
+
+                bioError.innerText = "";
+
+            }
+
+            return isValid;
+
+        }
+
+
+        // Real-time validation
+        name.addEventListener("input", validateForm);
+        email.addEventListener("input", validateForm);
+        password.addEventListener("input", validateForm);
+        bio.addEventListener("input", function() {
+
+            // Character counter
+            counter.innerText = bio.value.length + " / 200 characters";
+
+            validateForm();
+
+        });
+
+
+        // Submit button
+        document.getElementById("registerForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            // Check all fields
+            if (!validateForm()) {
+
+                let messages = [];
+
+                if (name.value.trim() === "") {
+                    messages.push("Name is not filled");
+                }
+
+                let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (email.value.trim() === "") {
+                    messages.push("Email is not filled");
+                } else if (!emailPattern.test(email.value.trim())) {
+                    messages.push("Email format is invalid");
+                }
+
+                if (password.value === "") {
+                    messages.push("Password is not filled");
+                } else if (password.value.length < 6) {
+                    messages.push("Password must contain at least 6 characters");
+                }
+
+                if (bio.value.trim() === "") {
+                    messages.push("Bio is not filled");
+                }
+
+                // Display alert messages
+                alert(messages.join("\n"));
+
+            } else {
+
+                alert("Registration Successful!");
+
+                successMessage.innerText = "Registration completed successfully!";
+
+                // Clear form
+                this.reset();
+
+                counter.innerText = "0 / 200 characters";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
